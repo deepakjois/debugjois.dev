@@ -298,18 +298,29 @@ func splitQuote(line string) (depth int, rest string) {
 
 // buttondownMath returns a Buttondown LaTeX block for tex. Python-Markdown
 // keeps an HTML block as written only outside blockquotes; inside one, it
-// processes the block's text as Markdown, so the TeX is backslash-escaped to
-// come out as written.
+// processes the block's text as Markdown. There the TeX is escaped only where
+// Markdown would change it, so the source stays readable in the editor: a
+// backslash before one of Markdown's escapable characters, as in \{ or \\,
+// is doubled, and * is escaped so it does not start emphasis.
 func buttondownMath(tex string, quoted bool) string {
 	// A bare < or > would be read as HTML.
 	tex = strings.NewReplacer("<", `\lt `, ">", `\gt `).Replace(tex)
 	if quoted {
 		var b strings.Builder
-		for _, r := range tex {
-			if strings.ContainsRune("\\`*_{}[]()#+-.!'\"", r) {
+		for i := 0; i < len(tex); i++ {
+			c := tex[i]
+			if c == '\\' && i+1 < len(tex) && strings.IndexByte("\\`*_{}[]()>#+-.!", tex[i+1]) >= 0 {
+				b.WriteString(`\\`)
+				i++
+				c = tex[i]
+				if c == '\\' {
+					b.WriteByte('\\')
+				}
+			}
+			if c == '*' {
 				b.WriteByte('\\')
 			}
-			b.WriteRune(r)
+			b.WriteByte(c)
 		}
 		tex = b.String()
 	}

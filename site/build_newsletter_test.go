@@ -228,9 +228,9 @@ func TestTransformMarkdown(t *testing.T) {
 			want:  "Roughly:\n\n<div class='buttondown-block-math'>a \\lt  b</div>\n\nafter",
 		},
 		{
-			name:  "math block in blockquote is escaped for Markdown",
-			input: "> $$\n> f'(x) = \\{a_i\\}\n> $$",
-			want:  ">\n> <div class='buttondown-block-math'>f\\'\\(x\\) = \\\\\\{a\\_i\\\\\\}</div>\n>",
+			name:  "math block in blockquote escapes only what Markdown would change",
+			input: "> \t$$\n> \t \\frac{\\rho}{1-\\rho} + f'(x) = \\{a_i\\} \\\\ x*y\n> \t$$",
+			want:  ">\n> <div class='buttondown-block-math'>\\frac{\\rho}{1-\\rho} + f'(x) = \\\\{a_i\\\\} \\\\\\\\ x\\*y</div>\n>",
 		},
 		{
 			name:  "unterminated math block and inline math are left alone",
