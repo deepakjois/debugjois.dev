@@ -51,6 +51,21 @@ if [ -n "$latest_go" ] && [ "$latest_go" != "$current_go" ]; then
   toolchain_bump="$latest_go"
 fi
 
+# go-mod-upgrade skips indirect modules, so a vulnerability in one (such as
+# golang.org/x/net) would stay until a direct dependency pulled in the fix.
+# Upgrade every non-stdlib module that govulncheck still reports.
+vuln_modules=$(cd site && govulncheck -format json ./... \
+  | jq -r 'select(.finding.fixed_version) | .finding.trace[0].module | select(. != "stdlib")' \
+  | sort -u)
+for mod in $vuln_modules; do
+  echo "Upgrading vulnerable module ${mod}..."
+  (cd site && retry go get "${mod}@latest")
+done
+if [ -n "$vuln_modules" ]; then
+  (cd site && go mod tidy)
+  go work sync
+fi
+
 # Check for changes
 if git diff --quiet; then
   echo "has_updates=false" >> "$GITHUB_OUTPUT"
@@ -75,6 +90,14 @@ EOF_MARKER=$(dd if=/dev/urandom bs=15 count=1 status=none | base64)
     echo "### Go toolchain"
     echo ""
     echo "Bumped \`${current_go}\` -> \`${toolchain_bump}\` (latest patch release of the pinned minor version)."
+    echo ""
+  fi
+  if [ -n "$vuln_modules" ]; then
+    echo "### Vulnerable modules upgraded to latest"
+    echo ""
+    for mod in $vuln_modules; do
+      echo "- \`${mod}\`"
+    done
     echo ""
   fi
   for module in "${MODULES[@]}"; do

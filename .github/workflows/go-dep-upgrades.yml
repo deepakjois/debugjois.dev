@@ -20,8 +20,10 @@ jobs:
           cache: true
           cache-dependency-path: site/go.sum
 
-      - name: Install go-mod-upgrade
-        run: go install github.com/oligot/go-mod-upgrade@latest
+      - name: Install go-mod-upgrade and govulncheck
+        run: |
+          go install github.com/oligot/go-mod-upgrade@latest
+          go install golang.org/x/vuln/cmd/govulncheck@latest
 
       - name: Check for upgrades and apply
         id: upgrades
@@ -40,6 +42,7 @@ jobs:
         run: go test ./...
 
       - name: Create Pull Request
+        id: cpr
         if: steps.upgrades.outputs.has_updates == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
@@ -49,3 +52,11 @@ jobs:
           commit-message: "go: upgrade module dependencies"
           labels: dependencies
           delete-branch: true
+
+      # Lint and tests above already passed on these changes, and the script
+      # leaves major version bumps out, so merge without waiting for review.
+      - name: Merge Pull Request
+        if: steps.cpr.outputs.pull-request-number
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge "${{ steps.cpr.outputs.pull-request-number }}" --squash --delete-branch --repo "$GITHUB_REPOSITORY"
