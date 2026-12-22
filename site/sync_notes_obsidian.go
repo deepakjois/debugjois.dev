@@ -22,35 +22,9 @@ type SyncNotesObsidianCmd struct {
 }
 
 func (sn *SyncNotesObsidianCmd) Run() error {
-	ctx := context.Background()
-
-	creds, err := google.FindDefaultCredentials(ctx, drive.DriveScope)
+	srv, driveID, dailyFolderID, err := openDailyFolder(context.Background(), sn.SharedDriveName, sn.VaultFolder)
 	if err != nil {
-		return fmt.Errorf("google credentials not available; configure Application Default Credentials and retry: %w", err)
-	}
-
-	srv, err := drive.NewService(ctx, option.WithCredentials(creds))
-	if err != nil {
-		return fmt.Errorf("failed to create Drive service: %w", err)
-	}
-
-	driveList, err := srv.Drives.List().Q(fmt.Sprintf(`name = "%s"`, sn.SharedDriveName)).Do()
-	if err != nil {
-		return fmt.Errorf("list shared drives: %w", err)
-	}
-	if len(driveList.Drives) == 0 {
-		return fmt.Errorf("shared drive %q not found", sn.SharedDriveName)
-	}
-	driveID := driveList.Drives[0].Id
-
-	vaultFolderID, err := findDriveFolder(srv, driveID, driveID, sn.VaultFolder)
-	if err != nil {
-		return fmt.Errorf("find vault folder: %w", err)
-	}
-
-	dailyFolderID, err := findDriveFolder(srv, driveID, vaultFolderID, "daily")
-	if err != nil {
-		return fmt.Errorf("find daily folder: %w", err)
+		return err
 	}
 
 	if err := syncDriveFolder(srv, driveID, dailyFolderID, "content/daily-notes"); err != nil {
@@ -58,6 +32,41 @@ func (sn *SyncNotesObsidianCmd) Run() error {
 	}
 
 	return nil
+}
+
+// openDailyFolder connects to Drive and returns the service, the ID of the
+// shared drive and the ID of the vault's daily notes folder.
+func openDailyFolder(ctx context.Context, sharedDriveName, vaultFolder string) (srv *drive.Service, driveID, dailyFolderID string, err error) {
+	creds, err := google.FindDefaultCredentials(ctx, drive.DriveScope)
+	if err != nil {
+		return nil, "", "", fmt.Errorf("google credentials not available; configure Application Default Credentials and retry: %w", err)
+	}
+
+	srv, err = drive.NewService(ctx, option.WithCredentials(creds))
+	if err != nil {
+		return nil, "", "", fmt.Errorf("failed to create Drive service: %w", err)
+	}
+
+	driveList, err := srv.Drives.List().Q(fmt.Sprintf(`name = "%s"`, sharedDriveName)).Do()
+	if err != nil {
+		return nil, "", "", fmt.Errorf("list shared drives: %w", err)
+	}
+	if len(driveList.Drives) == 0 {
+		return nil, "", "", fmt.Errorf("shared drive %q not found", sharedDriveName)
+	}
+	driveID = driveList.Drives[0].Id
+
+	vaultFolderID, err := findDriveFolder(srv, driveID, driveID, vaultFolder)
+	if err != nil {
+		return nil, "", "", fmt.Errorf("find vault folder: %w", err)
+	}
+
+	dailyFolderID, err = findDriveFolder(srv, driveID, vaultFolderID, "daily")
+	if err != nil {
+		return nil, "", "", fmt.Errorf("find daily folder: %w", err)
+	}
+
+	return srv, driveID, dailyFolderID, nil
 }
 
 func findDriveFolder(srv *drive.Service, driveID, parentID, name string) (string, error) {

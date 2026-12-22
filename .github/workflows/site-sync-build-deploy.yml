@@ -28,6 +28,9 @@ jobs:
 
     - uses: ./.github/actions/site-setup-and-build
 
+    - name: Install pngquant
+      run: sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
+
     - name: Run tests
       run: go test ./...
 

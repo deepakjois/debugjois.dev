@@ -14,6 +14,7 @@ require (
 	github.com/resend/resend-go/v4 v4.19.0
 	github.com/samber/lo v1.53.0
 	github.com/yuin/goldmark/v2 v2.2.1
+	golang.org/x/image v0.49.0
 	golang.org/x/oauth2 v0.38.0
 	google.golang.org/api v0.319.0
 )
