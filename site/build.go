@@ -107,6 +107,14 @@ func (b *BuildCmd) generateSite() error {
 		return fmt.Errorf("generate index page: %w", err)
 	}
 
+	if err := generateMarkdownPage(b.md, tmpl, "fun-tools", "Fun Tools"); err != nil {
+		return fmt.Errorf("generate fun tools page: %w", err)
+	}
+
+	if err := generateMarkdownPage(b.md, tmpl, "artisanal-code", "Artisanal Code"); err != nil {
+		return fmt.Errorf("generate artisanal code page: %w", err)
+	}
+
 	notes, err := getAllNotes(b.md)
 	if err != nil {
 		return fmt.Errorf("get all notes: %w", err)
@@ -147,6 +155,27 @@ func generateIndexPage(tmpl *template.Template) error {
 	}
 
 	return renderPage(tmpl, "build/index.html", page)
+}
+
+// generateMarkdownPage renders content/<name>.md with the page template
+// to build/<name>, which is served at /<name>.
+func generateMarkdownPage(md *markdown, tmpl *template.Template, name, title string) error {
+	var content bytes.Buffer
+	if err := convertMarkdownToHTML(md, "content/"+name+".md", &content); err != nil {
+		return fmt.Errorf("convert %s: %w", name, err)
+	}
+
+	var buf bytes.Buffer
+	if err := tmpl.ExecuteTemplate(&buf, "page.html", template.HTML(content.String())); err != nil {
+		return fmt.Errorf("execute page template: %w", err)
+	}
+
+	page := Page{
+		Title: "Deepak Jois · " + title,
+		Body:  template.HTML(buf.String()),
+	}
+
+	return renderPage(tmpl, "build/"+name, page)
 }
 
 func getAllNotes(md *markdown) (notes []*Note, err error) {
