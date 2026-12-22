@@ -47,3 +47,24 @@ go test ./...
 - newsletter posting requires `BUTTONDOWN_API_KEY`
 - notification emails require `RESEND_API_KEY`
 - `sync-notes-obsidian` pulls daily notes from a Google Drive shared drive (default: `obsidian` / `PersonalKnowledgeWiki` / `daily/`) using Application Default Credentials
+- `optimize-attachments` needs `pngquant` and the same credentials, with edit access to the shared drive
+
+## Google Drive access in Amp orbs
+
+Orbs reach Drive without a stored key. The Amp project sets these environment
+variables:
+
+```bash
+GOOGLE_APPLICATION_CREDENTIALS=/home/user/workspace/repo/site/gcp-credentials-orb.json
+GOOGLE_EXTERNAL_ACCOUNT_ALLOW_EXECUTABLES=1
+```
+
+`gcp-credentials-orb.json` holds no secret. Google's auth library runs
+`scripts/amp-gcp-token.sh`, which mints a project-scoped token with
+`amp orb id-token`. Google exchanges it through the `amp-orbs-pool` workload
+identity pool and its `amp-orb-provider` provider in the
+`daily-notes-obsidian-gdrive` GCP project, then impersonates
+`gdrive-obsidian@daily-notes-obsidian-gdrive.iam.gserviceaccount.com`. The
+provider only accepts tokens for the listed Amp user and project IDs, and the
+service account only trusts each project's subject, so a new Amp project needs
+both updated. The `apps.debugjois.dev` repository shares the same pool.
