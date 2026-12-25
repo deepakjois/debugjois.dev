@@ -4,7 +4,7 @@ One way I distract myself from the existential crisis that has beset computer pr
 
 #### Dec 2026
 
-- [Winter Diorama](https://github.com/deepakjois/playground/tree/main/winter-diorama) – 3D scene built using [three.js](https://threejs.org) derived from a photograph of the Christmas decorations on my apartment window sill.
+- [Winter Diorama](https://github.com/cottongeeks/playground/tree/main/winter-diorama) – 3D scene built using [three.js](https://threejs.org) derived from a photograph of the Christmas decorations on my apartment window sill.
 
 #### Nov 2026
 
