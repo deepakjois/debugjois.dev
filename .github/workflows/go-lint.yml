@@ -9,6 +9,13 @@ on:
       - '.golangci.yml'
       - 'AGENTS.md'
       - '.github/workflows/go-lint.yml'
+  pull_request:
+    paths:
+      - 'site/**'
+      - 'go.work'
+      - '.golangci.yml'
+      - 'AGENTS.md'
+      - '.github/workflows/go-lint.yml'
 
 jobs:
   lint:
@@ -25,3 +32,22 @@ jobs:
         with:
           version: latest
           working-directory: site
+
+  # A Dependabot bump to an action this workflow uses has just run in the lint
+  # job above, so merge it without waiting for review. Major bumps can change
+  # behavior lint does not exercise, so they stay open for review.
+  dependabot-merge:
+    needs: lint
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: metadata
+        uses: dependabot/fetch-metadata@v3
+      - name: Merge Pull Request
+        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge "${{ github.event.pull_request.number }}" --squash --repo "$GITHUB_REPOSITORY"
