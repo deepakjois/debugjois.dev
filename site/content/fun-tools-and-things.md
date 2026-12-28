@@ -1,6 +1,6 @@
-### Fun Tools
+### Fun Tools and Things
 
-One way I distract myself from the existential crisis that has beset computer programmers like me is by using AI coding agents to build fun tools.
+One way I distract myself from the existential crisis that has beset computer programmers like me is by using AI coding agents to build fun tools and other things, like animated videos.
 
 #### Dec 2026
 

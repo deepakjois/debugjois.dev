@@ -107,8 +107,8 @@ func (b *BuildCmd) generateSite() error {
 		return fmt.Errorf("generate index page: %w", err)
 	}
 
-	if err := generateMarkdownPage(b.md, tmpl, "fun-tools", "Fun Tools"); err != nil {
-		return fmt.Errorf("generate fun tools page: %w", err)
+	if err := generateMarkdownPage(b.md, tmpl, "fun-tools-and-things", "Fun Tools and Things"); err != nil {
+		return fmt.Errorf("generate fun tools and things page: %w", err)
 	}
 
 	if err := generateMarkdownPage(b.md, tmpl, "artisanal-code", "Artisanal Code"); err != nil {
