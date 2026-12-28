@@ -4,6 +4,8 @@ One way I distract myself from the existential crisis that has beset computer pr
 
 #### Dec 2026
 
+- [Claymation Programmer](https://github.com/cottongeeks/playground/tree/main/claymation-programmer) – Eight-second stop-motion clay film of a bearded programmer typing late at night and clicking on his desk lamp, written as code and rendered with [claymation](https://github.com/fournarin/claymation).
+
 - [pl-demos](https://github.com/cottongeeks/playground/tree/main/pl-demos) – Two small projects that each show off two programming languages that are all the rage this month.
   - [gridlock](https://github.com/cottongeeks/playground/tree/main/pl-demos/blood-gridlock) – Rush Hour solver in [Blood](https://blood-lang.org) that asks the model checker to prove the red car never escapes.
   - [dotmatrix](https://github.com/cottongeeks/playground/tree/main/pl-demos/zerolang-dotmatrix) – Game Boy Camera–style photo filter whose 1,082-byte WebAssembly engine was typed by hand (by an agent ofcourse) as hex and proved safe by [zerolang](https://zerolang.ai) before it ran.
