@@ -175,6 +175,10 @@ main:has(> #fun-tools-and-things) {
         a:is(:hover, :focus-visible) img[src="/projects/claymation-programmer.webp"] {
             content: url("/projects/claymation-programmer-motion.webp");
         }
+
+        a:is(:hover, :focus-visible) img[src="/projects/winter-diorama.webp"] {
+            content: url("/projects/winter-diorama-motion.webp");
+        }
     }
 }
 
