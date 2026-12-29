@@ -92,6 +92,92 @@ a.back:hover {
     text-decoration: underline;
 }
 
+main:has(> #fun-tools-and-things) {
+    max-width: 80ch;
+
+    h3 {
+        font-size: min(2rem, 7.6vw);
+    }
+
+    h4 {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 2.5rem 0 1rem;
+        color: #E1ADC2;
+    }
+
+    h4::after {
+        content: "";
+        flex: 1;
+        border-top: 1px dashed #505753;
+    }
+
+    ul {
+        display: grid;
+        gap: 2rem 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    li p {
+        margin: 0;
+    }
+
+    li p:first-child a {
+        display: block;
+        margin-bottom: 0.3rem;
+        font-size: 1.15rem;
+        font-weight: bold;
+    }
+
+    li p:first-child a:focus-visible {
+        outline: none;
+        text-decoration-thickness: 3px;
+    }
+
+    li img {
+        width: 100%;
+        max-width: none;
+        aspect-ratio: 16 / 9;
+        margin: 0 0 0.65rem;
+        border-radius: 0.4rem;
+    }
+
+    a:is(:hover, :focus-visible) img {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+
+    @media (min-width: 42rem) {
+        ul {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        /* Put the caption beside an unpaired preview. */
+        li:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
+
+            img {
+                float: left;
+                width: calc(50% - 0.75rem);
+                margin: 0 1.5rem 0 0;
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        a:is(:hover, :focus-visible) img[src="/projects/snow-cottage.webp"] {
+            content: url("/projects/snow-cottage-motion.webp");
+        }
+
+        a:is(:hover, :focus-visible) img[src="/projects/claymation-programmer.webp"] {
+            content: url("/projects/claymation-programmer-motion.webp");
+        }
+    }
+}
+
 code, .hashtag {
     background-color: #272822;
     color: #f8f8f2;

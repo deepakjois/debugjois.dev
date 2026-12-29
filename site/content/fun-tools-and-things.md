@@ -1,33 +1,51 @@
 ### Fun Tools and Things
 
-One way I distract myself from the existential crisis that has beset computer programmers like me is by using AI coding agents to build fun tools and other things, like animated videos.
+Small tools, interactive scenes and short films built with AI coding agents.
 
 #### Dec 2026
 
-- [Snow Cottage](https://github.com/cottongeeks/playground/blob/main/snow-cottage/README.md) – Interactive render of a log cottage on a snowy summit above a sea of cloud, in a single HTML page drawn with WebGPU, and snow physics in hand-typed WebAssembly checked by [zerolang](https://zerolang.ai). This was inspired by a [tweet on X](https://x.com/TBurtonburger/status/2137655654869614611).
+- [![A log cabin under the northern lights](/projects/snow-cottage.webp) Snow Cottage](https://github.com/cottongeeks/playground/blob/main/snow-cottage/README.md)
 
-- [Claymation Programmer](https://github.com/cottongeeks/playground/blob/main/claymation-programmer/README.md) – Eight-second stop-motion clay film of a bearded programmer typing late at night and clicking on his desk lamp, written as code and rendered with [claymation](https://github.com/fournarin/claymation).
+  An interactive WebGPU scene in one HTML file, inspired by [a tweet](https://x.com/TBurtonburger/status/2137655654869614611). Boots leave tracks in the snow and snowballs knock snow off the trees.
 
-- [pl-demos](https://github.com/cottongeeks/playground/blob/main/pl-demos/README.md) – Two small projects that show off programming languages that are all the rage this month.
-  - [gridlock](https://github.com/cottongeeks/playground/blob/main/pl-demos/blood-gridlock/README.md) – Rush Hour solver in [Blood](https://blood-lang.org) that asks the model checker to prove the red car never escapes.
-  - [dotmatrix](https://github.com/cottongeeks/playground/blob/main/pl-demos/zerolang-dotmatrix/README.md) – Game Boy Camera–style photo filter whose 1,082-byte WebAssembly engine was typed by hand (by an agent ofcourse) as hex and proved safe by [zerolang](https://zerolang.ai) before it ran.
+- [![A clay figure at a split keyboard in the glow of a desk lamp](/projects/claymation-programmer.webp) Claymation Programmer](https://github.com/cottongeeks/playground/blob/main/claymation-programmer/README.md)
 
-- [Hunk Notes to Markdown](https://gist.github.com/deepakjois/be7c7c1aef1d58d5523bd4f75702a84c) – Extension for the [Hunk](https://hunk.dev) diff viewer that copies the review notes I type in a session to the clipboard as Markdown when I quit, ready to paste into a coding agent.
+  An eight-second stop-motion film about a programmer working late and a desk lamp that flickers to life. Rendered with [claymation](https://github.com/fournarin/claymation).
 
-- [Winter Diorama](https://github.com/cottongeeks/playground/blob/main/winter-diorama/README.md) – 3D scene built using [three.js](https://threejs.org) derived from a photograph of the Christmas decorations on my apartment window sill.
+- [![A red car boxed in on a Rush Hour puzzle board](/projects/gridlock.webp) gridlock](https://github.com/cottongeeks/playground/blob/main/pl-demos/blood-gridlock/README.md)
+
+  A Rush Hour solver that asks [Blood](https://blood-lang.org) to prove the red car can’t escape. The shortest counterexample is the shortest way out.
+
+- [![Mountains and a setting sun dithered in four shades of green](/projects/dotmatrix.webp) dotmatrix](https://github.com/cottongeeks/playground/blob/main/pl-demos/zerolang-dotmatrix/README.md)
+
+  A Game Boy Camera [filter](https://github.com/cottongeeks/playground/blob/main/pl-demos/README.md) for any photo. An agent typed all 1,082 bytes of WebAssembly as hex. [zerolang](https://zerolang.ai) checked its work.
+
+- [![A tiny Santa, a wooden sled and folded paper trees against a snowy window](/projects/winter-diorama.webp) Winter Diorama](https://github.com/cottongeeks/playground/blob/main/winter-diorama/README.md)
+
+  A [three.js](https://threejs.org) reconstruction of a windowsill decorated for Christmas. The camera circles the scene as snow falls outside.
+
+Gist: [Hunk Notes to Markdown](https://gist.github.com/deepakjois/be7c7c1aef1d58d5523bd4f75702a84c) copies review notes to the clipboard as Markdown when [Hunk](https://hunk.dev) closes.
 
 #### Nov 2026
 
-- [Zenread](https://github.com/cottongeeks/zenread/blob/main/README.md) – Minimalist fullscreen text reader for macOS, heavily customized to my needs.
+- [![A short essay over a blurred desktop](/projects/zenread.webp) Zenread](https://github.com/cottongeeks/zenread/blob/main/README.md)
 
-- [Dictadraw](https://github.com/cottongeeks/dictadraw/blob/main/README.md) – Generate vector art with an agent in a feedback loop.
+  A full-screen macOS reader for text files, Markdown and clipboard contents. A single column of text sits over a blurred desktop.
 
-- [ytsum](https://gist.github.com/deepakjois/be7e796516e82c2ff38e3e2a427294e7) – Command-line script that summarizes a YouTube video's English transcript with an LLM via [OpenRouter](https://openrouter.ai). It uses your Chrome cookies when available, which helps avoid getting blocked by YouTube in some cases.
+- [![A vector illustration of a sunny Berlin street with the TV tower in the distance](/projects/dictadraw.webp) Dictadraw](https://github.com/cottongeeks/dictadraw/blob/main/README.md)
+
+  A coding agent turns a description into an editable SVG. It renders the drawing, inspects the result and revises the code.
+
+Gist: [ytsum](https://gist.github.com/deepakjois/be7e796516e82c2ff38e3e2a427294e7) is a command-line tool that summarizes English YouTube transcripts via [OpenRouter](https://openrouter.ai). It uses Chrome cookies when available.
 
 #### Oct 2026
 
-- [TV Show Meme Generator](https://apps.debugjois.dev/tv-show-memes) – Create memes from TV show screenshots arranged in a customizable grid.
+- [![Two TV stills side by side in the meme editor](/projects/tv-show-memes.webp) TV Show Meme Generator](https://apps.debugjois.dev/tv-show-memes)
+
+  A browser-based editor that arranges TV screenshots in a customizable grid and exports the result as a single JPEG.
 
 #### Apr 2026
 
-- [Transcript Reader](https://apps.debugjois.dev/transcript-reader) – Transcripts of my favorite podcasts, rendered via a custom toolchain with [Deepgram](https://deepgram.com), running on AWS.
+- [![The episode list with podcast names, titles and dates](/projects/transcript-reader.webp) Transcript Reader](https://apps.debugjois.dev/transcript-reader)
+
+  A collection of podcast transcripts with speaker labels and links to the original episodes. A tool running on AWS transcribes the audio with [Deepgram](https://deepgram.com).
