@@ -167,17 +167,28 @@ main:has(> #fun-tools-and-things) {
         }
     }
 
+    img[src="/projects/snow-cottage.webp"] {
+        --motion: url("/projects/snow-cottage-motion.webp");
+    }
+
+    img[src="/projects/claymation-programmer.webp"] {
+        --motion: url("/projects/claymation-programmer-motion.webp");
+    }
+
+    img[src="/projects/winter-diorama.webp"] {
+        --motion: url("/projects/winter-diorama-motion.webp");
+    }
+
     @media (prefers-reduced-motion: no-preference) {
-        a:is(:hover, :focus-visible) img[src="/projects/snow-cottage.webp"] {
-            content: url("/projects/snow-cottage-motion.webp");
+        a:focus-visible img,
+        &:not(:has(a:focus-visible img)) img.is-playing {
+            content: var(--motion, normal);
         }
 
-        a:is(:hover, :focus-visible) img[src="/projects/claymation-programmer.webp"] {
-            content: url("/projects/claymation-programmer-motion.webp");
-        }
-
-        a:is(:hover, :focus-visible) img[src="/projects/winter-diorama.webp"] {
-            content: url("/projects/winter-diorama-motion.webp");
+        @media (hover: hover) {
+            a:hover img {
+                content: var(--motion, normal);
+            }
         }
     }
 }

@@ -58,6 +58,59 @@
                 document.head.append(css, js);
             }
         });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!document.getElementById('fun-tools-and-things')) return;
+
+            const autoplay = matchMedia('(hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference)');
+            const visible = new Set();
+            let playing;
+
+            function playNearest() {
+                let nearest;
+                let distance = Infinity;
+                for (const image of visible) {
+                    const { top, height } = image.getBoundingClientRect();
+                    const offset = Math.abs(top + height / 2 - innerHeight / 2);
+                    if (offset < distance) {
+                        nearest = image;
+                        distance = offset;
+                    }
+                }
+                if (nearest === playing) return;
+                playing?.classList.remove('is-playing');
+                nearest?.classList.add('is-playing');
+                playing = nearest;
+            }
+
+            const threshold = 0.6;
+            const observer = new IntersectionObserver(entries => {
+                for (const entry of entries) {
+                    if (entry.intersectionRatio >= threshold) visible.add(entry.target);
+                    else visible.delete(entry.target);
+                }
+                playNearest();
+            }, { threshold });
+
+            function updateAutoplay() {
+                if (autoplay.matches) {
+                    document.querySelectorAll('main li img').forEach(image => {
+                        if (getComputedStyle(image).getPropertyValue('--motion')) observer.observe(image);
+                    });
+                    // Two previews can trade places nearest the center without crossing the threshold.
+                    window.addEventListener('scroll', playNearest);
+                    window.addEventListener('resize', playNearest);
+                } else {
+                    observer.disconnect();
+                    window.removeEventListener('scroll', playNearest);
+                    window.removeEventListener('resize', playNearest);
+                    visible.clear();
+                    playNearest();
+                }
+            }
+            autoplay.addEventListener('change', updateAutoplay);
+            updateAutoplay();
+        });
     </script>
 </head>
 <body>

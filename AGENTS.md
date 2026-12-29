@@ -36,7 +36,7 @@
     Short description of the project.
   ```
 
-- Static entries need no CSS changes. If motion helps explain the project, add a short `<slug>-motion.webp` alongside the still. Follow the hover and keyboard focus rules under `prefers-reduced-motion: no-preference` in `static/styles.css`.
+- Static entries need no CSS changes. If motion helps explain the project, add a short `<slug>-motion.webp` alongside the still. In the showcase section of `static/styles.css`, add `img[src="/projects/<slug>.webp"] { --motion: url("/projects/<slug>-motion.webp"); }`. Keep the still in Markdown. The shared rules handle hover, keyboard focus, touch autoplay and reduced motion.
 - Rebuild and check `/fun-tools-and-things`. Verify the link destination, image crop and caption placement, including any previously unpaired entry in the same month.
 
 ## Sync and publishing
