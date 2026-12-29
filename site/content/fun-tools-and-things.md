@@ -4,9 +4,11 @@ One way I distract myself from the existential crisis that has beset computer pr
 
 #### Dec 2026
 
+- [Snow Cottage](https://github.com/cottongeeks/playground/blob/main/snow-cottage/README.md) – Interactive render of log cottage on a snowy summit above a sea of cloud, in a single HTML page drawn with WebGPU, and snow physics in hand-typed WebAssembly checked by [zerolang](https://zerolang.ai). This was inspired by a [tweet on X](https://x.com/TBurtonburger/status/2137655654869614611)
+
 - [Claymation Programmer](https://github.com/cottongeeks/playground/blob/main/claymation-programmer/README.md) – Eight-second stop-motion clay film of a bearded programmer typing late at night and clicking on his desk lamp, written as code and rendered with [claymation](https://github.com/fournarin/claymation).
 
-- [pl-demos](https://github.com/cottongeeks/playground/blob/main/pl-demos/README.md) – Two small projects that each show off two programming languages that are all the rage this month.
+- [pl-demos](https://github.com/cottongeeks/playground/blob/main/pl-demos/README.md) – Two small projects that show off programming languages that are all the rage this month.
   - [gridlock](https://github.com/cottongeeks/playground/blob/main/pl-demos/blood-gridlock/README.md) – Rush Hour solver in [Blood](https://blood-lang.org) that asks the model checker to prove the red car never escapes.
   - [dotmatrix](https://github.com/cottongeeks/playground/blob/main/pl-demos/zerolang-dotmatrix/README.md) – Game Boy Camera–style photo filter whose 1,082-byte WebAssembly engine was typed by hand (by an agent ofcourse) as hex and proved safe by [zerolang](https://zerolang.ai) before it ran.
 
