@@ -4,6 +4,10 @@ Exploring how AI changes the way we build software, one curiosity-driven experim
 
 #### Dec 2026
 
+- [![The Things I learned heading beside a branch of red blossoms](/projects/til.webp) Things I learned](https://til.cottongeeks.com/)
+
+  A collection of mostly tech-related links and notes, ranging from interesting GitHub repos to color palettes, with an archive by date.
+
 - [![A log cabin under the northern lights](/projects/snow-cottage.webp) Snow Cottage](https://github.com/cottongeeks/playground/blob/main/snow-cottage/README.md)
 
   An interactive WebGPU scene in one HTML file, inspired by [a tweet](https://x.com/TBurtonburger/status/2137655654869614611). Boots leave tracks in the snow and snowballs knock snow off the trees.
