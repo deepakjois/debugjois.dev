@@ -1,6 +1,6 @@
 ### Fun Tools and Things
 
-Small tools, interactive scenes and short films built with AI coding agents.
+Exploring how AI changes the way we build software, one curiosity-driven experiment at a time.
 
 #### Dec 2026
 
@@ -30,11 +30,11 @@ Gist: [Hunk Notes to Markdown](https://gist.github.com/deepakjois/be7c7c1aef1d58
 
 - [![A short essay over a blurred desktop](/projects/zenread.webp) Zenread](https://github.com/cottongeeks/zenread/blob/main/README.md)
 
-  A full-screen macOS reader for text files, Markdown and clipboard contents. A single column of text sits over a blurred desktop.
+  A full-screen macOS reader built with Swift and AppKit. It displays plain text, Markdown or clipboard contents in a single column over a blurred desktop.
 
 - [![A vector illustration of a sunny Berlin street with the TV tower in the distance](/projects/dictadraw.webp) Dictadraw](https://github.com/cottongeeks/dictadraw/blob/main/README.md)
 
-  A coding agent turns a description into an editable SVG. It renders the drawing, inspects the result and revises the code.
+  A coding agent writes TypeScript to turn a description into an editable SVG with [Paper.js](https://paperjs.org/). It inspects PNG previews rendered by [resvg](https://github.com/linebender/resvg) and revises the code.
 
 Gist: [ytsum](https://gist.github.com/deepakjois/be7e796516e82c2ff38e3e2a427294e7) is a command-line tool that summarizes English YouTube transcripts via [OpenRouter](https://openrouter.ai). It uses Chrome cookies when available.
 
