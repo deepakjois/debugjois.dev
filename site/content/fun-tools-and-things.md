@@ -6,7 +6,7 @@ Exploring how AI changes the way we build software, one curiosity-driven experim
 
 - [![The Cottongeeks logo on the homepage](/projects/cottongeeks-platform.webp) Cottongeeks website platform](https://github.com/cottongeeks/platform)
 
-  Fully self-contained repository for operating my boutique consultancy ([Cottongeeks](https://www.cottongeeks.com/)) website - markdown → html conversion, [TIL blog](https://til.cottongeeks.com/), an admin interface to edit text, and the infra code to host it all in AWS S3 and Lambda Web Functions.
+  Fully self-contained repository for operating my boutique consultancy ([Cottongeeks](https://www.cottongeeks.com/)) website – markdown → html conversion, [TIL blog](https://til.cottongeeks.com/), an admin interface to edit text, and the infra code to host it all in AWS S3 and Lambda Web Functions.
 
 - [![Six koi swimming among lily pads beneath red maple leaves](/projects/ftlc-web-animations-jig.webp) web animations jig](https://github.com/cottongeeks/playground/blob/main/ftlc-web-animations-jig/README.md)
 
