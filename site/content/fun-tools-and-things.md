@@ -6,7 +6,7 @@ Exploring how AI changes the way we build software, one curiosity-driven experim
 
 - [![A red car on the coast, split between the color original and an Ilford HP5 Plus black-and-white print](/projects/filmroom.webp) Filmroom](https://github.com/cottongeeks/playground/blob/main/Filmroom/README.md)
 
-  A browser darkroom with 25 film stocks, inspired by [Alasdair Monk’s tweet about Bloom](https://x.com/almonk/status/2138630433684250667). Filmroom recreates Bloom’s Blood and Metal film simulation using WebGPU shaders, with a fallback written in [Blood](https://blood-lang.org/) and compiled to WASM.
+  A browser darkroom with 25 film stocks, inspired by [Alasdair Monk’s tweet about Bloom](https://x.com/almonk/status/2138630433684250667). Filmroom recreates Bloom’s [Blood](https://blood-lang.org/) and [Metal](https://developer.apple.com/metal/) film simulation using WebGPU shaders, with a fallback written in Blood and compiled to WASM.
 
 #### Dec 2026
 
