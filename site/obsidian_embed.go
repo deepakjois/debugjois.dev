@@ -3,6 +3,7 @@ package main
 import (
 	"io"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"github.com/yuin/goldmark/v2/ast"
@@ -50,8 +51,27 @@ func (n *Twitter) Dump(_ []byte) *ast.NodeDump {
 	return ast.NewNodeDump(n, map[string]any{"TweetID": n.TweetID})
 }
 
-// embedTransformer replaces images that point to YouTube videos or tweets
-// with embeds.
+// Instagram represents a post or Reel embedded with ![](https://www.instagram.com/p/...).
+type Instagram struct {
+	ast.BaseInline
+	Permalink string
+}
+
+// KindInstagram is the NodeKind of Instagram nodes.
+var KindInstagram = ast.NewNodeKind("Instagram")
+
+// Kind implements ast.Node.
+func (n *Instagram) Kind() ast.NodeKind { return KindInstagram }
+
+// Dump implements ast.Node.
+func (n *Instagram) Dump(_ []byte) *ast.NodeDump {
+	return ast.NewNodeDump(n, map[string]any{"Permalink": n.Permalink})
+}
+
+// Instagram share links can include the author's username before /p/ or /reel/.
+var instagramPath = regexp.MustCompile(`^/(?:[\w.]+/)?((?:p|reel)/[\w-]+)/?$`)
+
+// embedTransformer replaces images that point to supported videos or posts with embeds.
 type embedTransformer struct{}
 
 func (embedTransformer) Transform(doc *ast.Document, reader text.Reader, _ parser.Context) {
@@ -87,6 +107,12 @@ func (embedTransformer) Transform(doc *ast.Document, reader text.Reader, _ parse
 				tw.Init(tw)
 				embed = tw
 			}
+		case u.Host == "www.instagram.com" || u.Host == "instagram.com":
+			if match := instagramPath.FindStringSubmatch(u.Path); match != nil {
+				ig := &Instagram{Permalink: "https://www.instagram.com/" + match[1] + "/"}
+				ig.Init(ig)
+				embed = ig
+			}
 		}
 		if embed != nil {
 			for img.HasChildren() {
@@ -114,8 +140,9 @@ type obsidianEmbedHTMLRendererExtension struct{}
 func (obsidianEmbedHTMLRendererExtension) RendererOptions(*html.Config) []html.Option {
 	return []html.Option{
 		html.WithNodeRenderers(map[ast.NodeKind]html.NodeRenderer{
-			KindYouTube: html.NodeRendererFunc(renderYouTube),
-			KindTwitter: html.NodeRendererFunc(renderTwitter),
+			KindYouTube:   html.NodeRendererFunc(renderYouTube),
+			KindTwitter:   html.NodeRendererFunc(renderTwitter),
+			KindInstagram: html.NodeRendererFunc(renderInstagram),
 		}),
 	}
 }
@@ -137,5 +164,18 @@ func renderTwitter(w io.Writer, _ []byte, node ast.Node, entering bool, rc rende
 	_, _ = io.WriteString(w, `<blockquote class="twitter-tweet" data-theme="dark"><a href="https://twitter.com/x/status/`)
 	_, _ = html.ContextTextWriter(rc).WriteString(node.(*Twitter).TweetID)
 	_, _ = io.WriteString(w, `"></a></blockquote><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>`)
+	return ast.WalkContinue, nil
+}
+
+func renderInstagram(w io.Writer, _ []byte, node ast.Node, entering bool, rc renderer.Context) (ast.WalkStatus, error) {
+	if entering {
+		return ast.WalkContinue, nil
+	}
+	permalink := node.(*Instagram).Permalink
+	_, _ = io.WriteString(w, `<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="`)
+	_, _ = html.ContextTextWriter(rc).WriteString(permalink)
+	_, _ = io.WriteString(w, `" data-instgrm-version="14"><a href="`)
+	_, _ = html.ContextTextWriter(rc).WriteString(permalink)
+	_, _ = io.WriteString(w, `">View this post on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script>`)
 	return ast.WalkContinue, nil
 }

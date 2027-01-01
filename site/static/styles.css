@@ -289,6 +289,15 @@ th, td {
  justify-content: center;
 }
 
+/* Instagram sets a 326px minimum width and zero margins inline. */
+iframe.instagram-media {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 540px;
+    min-width: 0 !important;
+    margin-inline: auto !important;
+}
+
 .youtube-video {
     display: block;
     max-width: 100%;

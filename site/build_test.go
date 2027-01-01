@@ -65,6 +65,21 @@ func TestMarkdownConvert(t *testing.T) {
 				`<iframe width="560" height="315" class="youtube-video" src="https://www.youtube.com/embed/def" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>` + "\n" +
 				`x.com<blockquote class="twitter-tweet" data-theme="dark"><a href="https://twitter.com/x/status/123"></a></blockquote><script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script></p>` + "\n",
 		},
+		{
+			name:  "instagram post keeps alt text and drops share parameters",
+			input: `![Photos](https://www.instagram.com/p/Dhp9QqwoYCL/?utm_source=ig_embed&utm_campaign=loading)`,
+			want:  `<p>Photos<blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/p/Dhp9QqwoYCL/" data-instgrm-version="14"><a href="https://www.instagram.com/p/Dhp9QqwoYCL/">View this post on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script></p>` + "\n",
+		},
+		{
+			name:  "instagram reel with author prefix",
+			input: `![](https://instagram.com/some.user/reel/Ab_1-2?igsh=abc)`,
+			want:  `<p><blockquote class="instagram-media" data-instgrm-captioned data-instgrm-permalink="https://www.instagram.com/reel/Ab_1-2/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/Ab_1-2/">View this post on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script></p>` + "\n",
+		},
+		{
+			name:  "instagram links and non-post images stay unchanged",
+			input: `[Post](https://instagram.com/p/abc/) ![Image](https://instagram.com/p/abc/liked_by/)`,
+			want:  `<p><a href="https://instagram.com/p/abc/">Post</a> <img src="https://instagram.com/p/abc/liked_by/" alt="Image"></p>` + "\n",
+		},
 	}
 
 	md := newMarkdown()
