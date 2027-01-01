@@ -167,6 +167,10 @@ main:has(> #fun-tools-and-things) {
         }
     }
 
+    img[src="/projects/ftlc-web-animations-jig.webp"] {
+        --motion: url("/projects/ftlc-web-animations-jig-motion.webp");
+    }
+
     img[src="/projects/snow-cottage.webp"] {
         --motion: url("/projects/snow-cottage-motion.webp");
     }

@@ -4,6 +4,10 @@ Exploring how AI changes the way we build software, one curiosity-driven experim
 
 #### Jan 2027
 
+- [![Six koi swimming among lily pads beneath red maple leaves](/projects/ftlc-web-animations-jig.webp) web animations jig](https://github.com/cottongeeks/playground/blob/main/ftlc-web-animations-jig/README.md)
+
+  Heavily inspired by  [Meadow](https://meadow.page/) from Karan Ganesan, the jig turns animation written in C code into a single HTML file that plays offline. It uses [FTLC](https://github.com/rysana-os/ftlc) to compile the C code to WebAssembly.
+
 - [![A red car on the coast, split between the color original and an Ilford HP5 Plus black-and-white print](/projects/filmroom.webp) Filmroom](https://github.com/cottongeeks/playground/blob/main/Filmroom/README.md)
 
   A browser darkroom with 25 film stocks, inspired by [Alasdair Monk’s tweet about Bloom](https://x.com/almonk/status/2138630433684250667). Filmroom recreates Bloom’s [Blood](https://blood-lang.org/) and [Metal](https://developer.apple.com/metal/) film simulation using WebGPU shaders, with a fallback written in Blood and compiled to WASM.
