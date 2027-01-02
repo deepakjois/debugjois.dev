@@ -1,3 +1,9 @@
+> [!WARNING]
+>
+> # This site has moved to [deepakjois/debugjois-dev-platform](https://github.com/deepakjois/debugjois-dev-platform)
+>
+> This repository is archived. Make all future changes in the new repository.
+
 # debugjois.dev
 
 Static site generator and content for [debugjois.dev](https://debugjois.dev).
